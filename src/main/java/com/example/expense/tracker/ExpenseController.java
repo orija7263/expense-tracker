@@ -1,0 +1,51 @@
+package com.example.expense.tracker;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+
+@RestController
+
+public class ExpenseController {
+
+    private final ExpenseService expenseService;
+    public ExpenseController(ExpenseService expenseService)
+    {
+        this.expenseService = expenseService;
+    }
+
+    @GetMapping("/expenses/{id}")
+            public Expense search(@PathVariable int id)
+    {
+        return expenseService.search(id);
+    }
+    //this class will handle API endpoints.
+
+    //take an id from the URl, search the list, return the matching expense
+    // client sends JSON,,,,spring converts the JSON int oan expense object and then you add new explense to the list
+    @PostMapping("/expenses")
+    public Expense addExpense(@RequestBody Expense expense)
+    {
+        return expenseService.addExpense(expense);
+    }
+
+    @GetMapping("/expenses")
+    public List<Expense> getExpenses()
+
+    {
+        return expenseService.getExpenses();
+    }
+
+    @PutMapping("/expenses/{id}")
+public Expense updateExpense(@PathVariable int id,@RequestBody Expense expense)
+
+    {
+        return expenseService.updateExpense(id,expense);
+    }
+
+    @DeleteMapping("/expenses/{id}")
+    public Expense deleteExpense(@PathVariable int id)
+    {
+       return expenseService.deleteExpense(id);
+    }
+
+}

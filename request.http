@@ -1,0 +1,11 @@
+### GET request to example server
+POST http://localhost:8080/expenses
+Content-Type: application/json
+{
+  "title":"Starbucks",
+  "amount": 10.13,
+  "category":"Food"'
+  "date" : 2026-07-22"
+}
+
+###
