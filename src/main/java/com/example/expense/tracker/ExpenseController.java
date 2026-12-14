@@ -14,7 +14,7 @@ public class ExpenseController {
     }
 
     @GetMapping("/expenses/{id}")
-            public Expense search(@PathVariable int id)
+            public Expense search(@PathVariable Long id)
     {
         return expenseService.search(id);
     }
@@ -36,14 +36,14 @@ public class ExpenseController {
     }
 
     @PutMapping("/expenses/{id}")
-public Expense updateExpense(@PathVariable int id,@RequestBody Expense expense)
+public Expense updateExpense(@PathVariable Long id,@RequestBody Expense expense)
 
     {
         return expenseService.updateExpense(id,expense);
     }
 
     @DeleteMapping("/expenses/{id}")
-    public Expense deleteExpense(@PathVariable int id)
+    public Expense deleteExpense(@PathVariable Long id)
     {
        return expenseService.deleteExpense(id);
     }

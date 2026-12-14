@@ -1,0 +1,3 @@
+package com.example.expense.tracker;
+
+public enum Category {TRANSPORT,FOOD,GROCERIES,PERSONAL_CARE,OTHER,RENT,SHOPPING,EDUCATION,HEALTH,ENTERTAINMENT};

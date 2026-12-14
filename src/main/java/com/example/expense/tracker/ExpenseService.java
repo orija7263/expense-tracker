@@ -6,11 +6,14 @@ package com.example.expense.tracker;
  import java.util.ArrayList;
  import java.util.List;
 
- @Service
+ import static com.example.expense.tracker.Category.FOOD;
+ import static com.example.expense.tracker.Category.TRANSPORT;
+
+@Service
 public class ExpenseService
  {
      private List<Expense> expenses = new ArrayList<>();
-     private int nextId=3;
+     private Long nextId=3L;
 
 
  public Expense addExpense(Expense expense) {
@@ -21,11 +24,11 @@ public class ExpenseService
 
      return expense;
  }
-     public Expense search(int id) {
+     public Expense search(Long id) {
          //make a loop to check if the varaiable we are checking (current_expense)is equal to the id that is path varaible
          for (int i = 0; i < expenses.size(); i++) {
              Expense currentExpenses = expenses.get(i);
-             if (currentExpenses.getId() == id) {
+             if (currentExpenses.getId().equals(id)) {
                  return currentExpenses;
              }
 
@@ -33,9 +36,9 @@ public class ExpenseService
          return null;
 
      }
-     public Expense updateExpense(int id,  Expense expense) {
+     public Expense updateExpense(Long id,  Expense expense) {
          for (int i = 0; i < expenses.size(); i++) {
-             if (expenses.get(i).getId() == id) {
+             if (expenses.get(i).getId().equals(id)){
                  expense.setId(id);
 
                  expenses.set(i, expense);
@@ -44,9 +47,9 @@ public class ExpenseService
          }
          return null;
      }
-     public Expense deleteExpense(int id) {
+     public Expense deleteExpense(Long id) {
          for (int i = 0; i < expenses.size(); i++) {
-             if (expenses.get(i).getId() == id) {
+             if (expenses.get(i).getId().equals(id) ){
                  Expense deleteExpenses = expenses.get(i);
                  expenses.remove(i);
 
@@ -63,8 +66,8 @@ public class ExpenseService
 
      public ExpenseService()
      {
-         Expense food = new Expense(1, "Tacobell",new BigDecimal(17.5), "food", LocalDate.parse("2004-10-30"));
-         Expense transport = new Expense(2, "Uber", new BigDecimal(16), "transport", LocalDate.parse("2026-06-30"));
+         Expense food = new Expense(1L, "Tacobell",new BigDecimal(17.5), Category.FOOD, LocalDate.parse("2004-10-30"));
+         Expense transport = new Expense(2L, "Uber", new BigDecimal(16), Category.TRANSPORT, LocalDate.parse("2026-06-30"));
          expenses.add(food);
          expenses.add(transport);
      }

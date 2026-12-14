@@ -4,17 +4,17 @@ import java.time.LocalDate;
 
 public class Expense
 {
-        private int id;
+    private Long id;
         private String title;
         private BigDecimal amount;
-        private String category;
+        private Category category;
         private LocalDate date;
 
     public Expense()
     {
 
     }
-    public Expense(int id, String title,BigDecimal amount,String category, LocalDate date  )
+    public Expense(Long id, String title,BigDecimal amount,Category category, LocalDate date  )
 
     {
     this.id=id;
@@ -25,11 +25,11 @@ public class Expense
 
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -49,11 +49,11 @@ public class Expense
         this.amount = amount;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
