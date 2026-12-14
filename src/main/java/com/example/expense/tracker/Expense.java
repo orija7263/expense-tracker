@@ -1,12 +1,17 @@
 package com.example.expense.tracker;
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
+@Entity
 public class Expense
 {
-    private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
         private String title;
         private BigDecimal amount;
+        @Enumerated(EnumType.STRING)
         private Category category;
         private LocalDate date;
 
