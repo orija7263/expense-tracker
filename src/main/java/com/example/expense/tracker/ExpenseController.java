@@ -1,4 +1,5 @@
 package com.example.expense.tracker;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class ExpenseController {
     //take an id from the URl, search the list, return the matching expense
     // client sends JSON,,,,spring converts the JSON int oan expense object and then you add new explense to the list
     @PostMapping("/expenses")
-    public Expense addExpense(@RequestBody Expense expense)
+    public Expense addExpense(@Valid @RequestBody Expense expense)
     {
         return expenseService.addExpense(expense);
     }
@@ -36,7 +37,7 @@ public class ExpenseController {
     }
 
     @PutMapping("/expenses/{id}")
-public Expense updateExpense(@PathVariable Long id,@RequestBody Expense expense)
+public Expense updateExpense(@PathVariable Long id,@Valid @RequestBody Expense expense)
 
     {
         return expenseService.updateExpense(id,expense);
