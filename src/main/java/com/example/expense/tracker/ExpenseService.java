@@ -27,23 +27,21 @@ public class ExpenseService {
     }
 
     public Expense search(Long id) {
-        return expenseRepository.findById(id).orElse(null);
+        return expenseRepository.findById(id).orElseThrow(()-> new ExpenseNotFoundException(id));
     }
 
     public Expense updateExpense(Long id, Expense expense) {
         if (!expenseRepository.existsById(id)) {
-            return null;
+            throw new ExpenseNotFoundException(id);
         }
         expense.setId(id);                         
         return expenseRepository.save(expense);    
     }
 
     public Expense deleteExpense(Long id) {
-        Optional<Expense> existing = expenseRepository.findById(id);
-        if (existing.isEmpty()) {
-            return null;
-        }
+        Expense existing= expenseRepository.findById(id).orElseThrow(()-> new ExpenseNotFoundException(id));
+
         expenseRepository.deleteById(id);
-        return existing.get();
+        return existing;
     }
 }
