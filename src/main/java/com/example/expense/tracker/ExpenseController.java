@@ -27,14 +27,16 @@ public class ExpenseController {
     @PostMapping("/expenses") @ResponseStatus(HttpStatus.CREATED)
     public Expense addExpense(@Valid @RequestBody Expense expense)
     {
+
         return expenseService.addExpense(expense);
     }
 
     @GetMapping("/expenses")
-    public List<Expense> getExpenses()
-
-    {
-        return expenseService.getExpenses();
+    public List<Expense> getExpenses(@RequestParam (required=false)Category category){
+        if (category == null){
+            return expenseService.getExpenses();
+        }
+        return expenseService.getExpensesByCategory(category);
     }
 
     @PutMapping("/expenses/{id}")

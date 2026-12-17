@@ -44,4 +44,8 @@ public class ExpenseService {
         expenseRepository.deleteById(id);
         return existing;
     }
+    public List<Expense> getExpensesByCategory(Category category)
+    {
+        return expenseRepository.findByCategory(category);
+    }
 }
