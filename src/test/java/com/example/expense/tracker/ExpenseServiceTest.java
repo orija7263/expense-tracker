@@ -5,12 +5,15 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
+import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
 
 @ExtendWith(MockitoExtension.class)
     class ExpenseServiceTest {
@@ -45,6 +48,32 @@ import static org.mockito.Mockito.when;
             when (expenseRepository.findById(1L)).thenReturn(Optional.of(expense));
             expenseService.deleteExpense(1L);
             verify(expenseRepository).deleteById(1L);
+        }
+        @Test
+
+            void addExpense_returnsSavedExpense()
+            {
+                Expense expense =new Expense();
+                when(expenseRepository.save(expense)).thenReturn(expense);
+
+                Expense result=expenseService.addExpense(expense);
+                assertEquals(expense,result);
+            }
+        @Test
+       void updateExpense_WhenNotFound_throwsException()
+        {
+            when (expenseRepository.existsById(5L)).thenReturn(false);
+            Expense expense=new Expense();
+            assertThrows(ExpenseNotFoundException.class, () -> expenseService.updateExpense(5L,expense));
+            verify(expenseRepository,never()).save(any());
+        }
+        @Test
+        void getExpenseByCategory_returnsListofExpense()
+        {
+            List<Expense> expenses=List.of(new Expense(),new Expense());
+            when(expenseRepository.findByCategory(Category.FOOD)).thenReturn(expenses);
+            List<Expense>result= expenseService.getExpensesByCategory(Category.FOOD);
+            assertEquals(expenses,result);
         }
     }
 

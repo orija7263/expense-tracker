@@ -23,7 +23,7 @@ public class ExpenseController {
     //this class will handle API endpoints.
 
     //take an id from the URl, search the list, return the matching expense
-    // client sends JSON,,,,spring converts the JSON int oan expense object and then you add new explense to the list
+    // client sends JSON,,,,spring converts the JSON int an expense object and then you add new expense to the list
     @PostMapping("/expenses") @ResponseStatus(HttpStatus.CREATED)
     public Expense addExpense(@Valid @RequestBody Expense expense)
     {
