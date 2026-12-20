@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-
+// REST endpoints for creating, reading, updating, and deleting expenses.
 @RestController
 
 public class ExpenseController {
@@ -20,10 +20,8 @@ public class ExpenseController {
     {
         return expenseService.search(id);
     }
-    //this class will handle API endpoints.
-
-    //take an id from the URl, search the list, return the matching expense
-    // client sends JSON,,,,spring converts the JSON int an expense object and then you add new expense to the list
+    // Create a new expense. Spring turns the JSON body into an Expense,
+    // @Valid checks the rules, and the service saves it to the database (201 Created).
     @PostMapping("/expenses") @ResponseStatus(HttpStatus.CREATED)
     public Expense addExpense(@Valid @RequestBody Expense expense)
     {
