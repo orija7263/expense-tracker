@@ -33,3 +33,5 @@ build/
 .vscode/
 .DS_Store
 .env
+ml-service/.venv/
+ml-service/data/
