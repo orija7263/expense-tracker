@@ -1,6 +1,8 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
 #load the clean data
 data =pd.read_csv("data/labeled.csv")
 #merge personal care category into OTHER
@@ -27,3 +29,14 @@ X_test_vec = vectorizer.transform(X_test)          # only convert
 print("vocabulary size:", len(vectorizer.vocabulary_))
 print("training matrix shape:", X_train_vec.shape)
 print("test matrix shape:", X_test_vec.shape)
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train_vec, y_train)
+
+examples = ["uber trip", "taco bell", "walmart"]
+print(model.predict(vectorizer.transform(examples)))
+
+y_pred = model.predict(X_test_vec)
+
+accuracy = accuracy_score(y_test, y_pred)
+print("accuracy:", accuracy)
