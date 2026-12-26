@@ -40,3 +40,27 @@ y_pred = model.predict(X_test_vec)
 
 accuracy = accuracy_score(y_test, y_pred)
 print("accuracy:", accuracy)
+
+#putting 3 things side by side we get the description right answer and the model's answer
+results = pd.DataFrame({
+    "description": X_test,
+    "correct": y_test,
+    "predicted": y_pred,
+})
+
+#to check how confident is the model?
+probs = model.predict_proba(X_test_vec)
+results["confidence"] = probs.max(axis=1)
+
+#keeping only the wrong row filtering
+mistakes = results[results["correct"] != results["predicted"]]
+print(mistakes)
+
+right = results[results["correct"] == results["predicted"]]
+print("average confidence when RIGHT:", right["confidence"].mean())
+print("average confidence when WRONG:", mistakes["confidence"].mean())
+
+threshold = 0.5
+unsure = results[results["confidence"] < threshold]
+print("rows the app would ask about", len(unsure))
+print("  of those, the model was actually wrong:", (unsure["correct"] != unsure["predicted"]).sum())

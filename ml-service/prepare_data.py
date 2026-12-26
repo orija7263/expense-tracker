@@ -50,6 +50,16 @@ for path in glob.glob("data/*.csv"):
         tables.append(df[["description", "amount", "label"]])
 
 data = pd.concat(tables)
+# the two banks label these stores differently, so make them consistent
+is_whole= data["description"].str.contains("wholefds")
+data.loc[is_whole,"label"]="GROCERIES"
+
+is_desi=data["description"].str.contains("desi indian grocery")
+data.loc[is_desi,"label"]="GROCERIES"
+
+is_mymav=data["description"].str.contains("mymav")
+data.loc[is_mymav,"label"]="EDUCATION"
+
 data.to_csv("data/labeled.csv", index=False)
 print("total rows:", len(data))
 print(data["label"].value_counts())
