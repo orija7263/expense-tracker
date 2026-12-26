@@ -3,6 +3,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report
+
 #load the clean data
 data =pd.read_csv("data/labeled.csv")
 #merge personal care category into OTHER
@@ -41,6 +43,8 @@ y_pred = model.predict(X_test_vec)
 accuracy = accuracy_score(y_test, y_pred)
 print("accuracy:", accuracy)
 
+print (classification_report(y_test,y_pred))
+
 #putting 3 things side by side we get the description right answer and the model's answer
 results = pd.DataFrame({
     "description": X_test,
@@ -68,3 +72,4 @@ print("  of those, the model was actually wrong:", (unsure["correct"] != unsure[
 import joblib
 joblib.dump(vectorizer,"model/vectorizer.joblib")
 joblib.dump(model,"model/model.joblib")
+
