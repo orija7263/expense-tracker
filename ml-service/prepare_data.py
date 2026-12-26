@@ -60,6 +60,12 @@ data.loc[is_desi,"label"]="GROCERIES"
 is_mymav=data["description"].str.contains("mymav")
 data.loc[is_mymav,"label"]="EDUCATION"
 
+is_kroger = data["description"].str.contains("kroger")
+data.loc[is_kroger,"label"]="GROCERIES"
+
+is_india= data["description"].str.contains("india bazaar")
+data.loc[is_india,"label"]="GROCERIES"
+
 data.to_csv("data/labeled.csv", index=False)
 print("total rows:", len(data))
 print(data["label"].value_counts())
