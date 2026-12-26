@@ -64,3 +64,7 @@ threshold = 0.5
 unsure = results[results["confidence"] < threshold]
 print("rows the app would ask about", len(unsure))
 print("  of those, the model was actually wrong:", (unsure["correct"] != unsure["predicted"]).sum())
+
+import joblib
+joblib.dump(vectorizer,"model/vectorizer.joblib")
+joblib.dump(model,"model/model.joblib")

@@ -35,3 +35,4 @@ build/
 .env
 ml-service/.venv/
 ml-service/data/
+ml-service/model/
