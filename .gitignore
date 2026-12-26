@@ -36,3 +36,4 @@ build/
 ml-service/.venv/
 ml-service/data/
 ml-service/model/
+__pycache__/

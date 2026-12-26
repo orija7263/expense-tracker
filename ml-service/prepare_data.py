@@ -1,6 +1,7 @@
 import re
 import pandas as pd
 import glob
+from text_utils import clean_text
 CATEGORY_MAP={
     # ----- Chase -----
     "Travel": "TRANSPORTATION",
@@ -24,13 +25,7 @@ CATEGORY_MAP={
     "Other Services": "OTHER",
     # "Entertainment" is already above, since both banks use the same name
 }
-def clean_text(text):
-    text=text.lower()
-    text=re.sub(r"[^a-z]"," ",text)
-    text=re.sub(r"\s+"," ",text)
-    text=text.strip()
 
-    return text
 tables=[] # an empty list,where we add the cleaned file
 for path in glob.glob("data/*.csv"):
         if path.endswith("labeled.csv"):
