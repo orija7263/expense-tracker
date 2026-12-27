@@ -25,9 +25,15 @@ public class ExpenseService {
     public Expense addExpense(Expense expense) {
         //no category given? ask the ML service
         if (expense.getCategory() == null) {
+            try{
             PredictResponse prediction = mlClient.predict(expense.getTitle());
             expense.setCategory(Category.valueOf(prediction.category()));
             expense.setNeedsReview(prediction.confidence() < CONFIDENCE_THRESHOLD);
+        }catch(RuntimeException e)
+            {
+                expense.setCategory(Category.OTHER);
+               expense.setNeedsReview(true);
+            }
         }
         return expenseRepository.save(expense);
         //db assigns id
