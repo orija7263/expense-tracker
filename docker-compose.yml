@@ -1,4 +1,8 @@
 services:
+  ml:
+    build: ./ml-service
+    ports:
+      -   "8000:8000"
   db:
     image: postgres:17
     environment:
