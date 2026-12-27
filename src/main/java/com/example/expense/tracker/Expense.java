@@ -18,10 +18,19 @@ public class Expense
         @Positive
         private BigDecimal amount;
         @Enumerated(EnumType.STRING)
-        @NotNull
         private Category category;
+        private boolean needsReview;
         @NotNull
         private LocalDate date;
+
+
+    public boolean isNeedsReview() {
+        return needsReview;
+    }
+
+    public void setNeedsReview(boolean needsReview) {
+        this.needsReview = needsReview;
+    }
 
     public Expense()
     {

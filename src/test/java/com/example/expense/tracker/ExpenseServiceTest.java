@@ -21,7 +21,10 @@ import static org.mockito.ArgumentMatchers.any;
         @Mock
         ExpenseRepository expenseRepository;
 
-        @InjectMocks
+    @Mock
+    private MlClient mlClient;
+
+    @InjectMocks
         ExpenseService expenseService;
 
     @Test
@@ -53,7 +56,8 @@ import static org.mockito.ArgumentMatchers.any;
 
             void addExpense_returnsSavedExpense()
             {
-                Expense expense =new Expense();
+                Expense expense =new Expense();expense.setCategory(Category.FOOD);
+
                 when(expenseRepository.save(expense)).thenReturn(expense);
 
                 Expense result=expenseService.addExpense(expense);
