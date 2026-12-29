@@ -60,4 +60,7 @@ public class ExpenseService {
     public List<Expense> getExpensesByCategory(Category category) {
         return expenseRepository.findByCategory(category);
     }
+    public List<Expense> getExpensesNeedingReview() {
+        return expenseRepository.findByNeedsReviewTrue();
+    }
 }

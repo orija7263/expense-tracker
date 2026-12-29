@@ -36,6 +36,10 @@ public class ExpenseController {
         }
         return expenseService.getExpensesByCategory(category);
     }
+    @GetMapping("/expenses/review")
+    public List<Expense> getExpensesNeedingReview() {
+        return expenseService.getExpensesNeedingReview();
+    }
 
     @PutMapping("/expenses/{id}")
 public Expense updateExpense(@PathVariable Long id,@Valid @RequestBody Expense expense)
