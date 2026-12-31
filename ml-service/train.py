@@ -1,4 +1,5 @@
 import pandas as pd
+import sys
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -6,7 +7,12 @@ from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report
 
 #load the clean data
-data =pd.read_csv("data/labeled.csv")
+#data =pd.read_csv("data/labeled.csv")
+# which dataset? use the one given in the command, or the real one by default
+#if the user typed an extra word,use it as the file.if inot use the real data 
+data_path = sys.argv[1] if len(sys.argv) > 1 else "data/labeled.csv"
+data = pd.read_csv(data_path)
+print("training on:", data_path)
 #merge personal care category into OTHER
 is_personal=data["label"]=="PERSONAL_CARE"
 data.loc[is_personal,"label"]="OTHER"

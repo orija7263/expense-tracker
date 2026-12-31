@@ -1,0 +1,49 @@
+description,label
+uber trip,TRANSPORTATION
+lyft ride,TRANSPORTATION
+shell oil,TRANSPORTATION
+exxon mobil,TRANSPORTATION
+dart transit,TRANSPORTATION
+chevron gas,TRANSPORTATION
+mcdonalds,FOOD
+taco bell,FOOD
+starbucks coffee,FOOD
+chipotle grill,FOOD
+doordash pizza,FOOD
+subway sandwich,FOOD
+amazon marketplace,SHOPPING
+target store,SHOPPING
+best buy,SHOPPING
+nike outlet,SHOPPING
+old navy,SHOPPING
+ikea home,SHOPPING
+kroger,GROCERIES
+whole foods market,GROCERIES
+aldi grocery,GROCERIES
+trader joes,GROCERIES
+costco wholesale,GROCERIES
+heb grocery,GROCERIES
+coursera course,EDUCATION
+udemy course,EDUCATION
+university tuition,EDUCATION
+campus bookstore,EDUCATION
+chegg study,EDUCATION
+pearson textbook,EDUCATION
+netflix subscription,ENTERTAINMENT
+spotify premium,ENTERTAINMENT
+amc theatres,ENTERTAINMENT
+steam games,ENTERTAINMENT
+ticketmaster event,ENTERTAINMENT
+bowling alley,ENTERTAINMENT
+cvs pharmacy,HEALTH
+walgreens pharmacy,HEALTH
+urgent care clinic,HEALTH
+dental office,HEALTH
+eye doctor,HEALTH
+planet fitness,HEALTH
+usps postage,OTHER
+fedex shipping,OTHER
+laundromat,OTHER
+phone bill,OTHER
+bank fee,OTHER
+parking meter,OTHER
