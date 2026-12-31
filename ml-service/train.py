@@ -1,5 +1,6 @@
 import pandas as pd
 import sys
+import os
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -76,6 +77,8 @@ print("rows the app would ask about", len(unsure))
 print("  of those, the model was actually wrong:", (unsure["correct"] != unsure["predicted"]).sum())
 
 import joblib
+# make sure the model folder exists (on GitHub it doesn't, since it's gitignored)
+os.makedirs("model", exist_ok=True)
 joblib.dump(vectorizer,"model/vectorizer.joblib")
 joblib.dump(model,"model/model.joblib")
 
