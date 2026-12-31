@@ -9,7 +9,7 @@ from sklearn.metrics import classification_report
 #load the clean data
 #data =pd.read_csv("data/labeled.csv")
 # which dataset? use the one given in the command, or the real one by default
-#if the user typed an extra word,use it as the file.if inot use the real data 
+#if the user typed an extra word,use it as the file.if inot use the real data
 data_path = sys.argv[1] if len(sys.argv) > 1 else "data/labeled.csv"
 data = pd.read_csv(data_path)
 print("training on:", data_path)
