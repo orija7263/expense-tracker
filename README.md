@@ -5,6 +5,10 @@ An expense tracker built with Spring Boot and PostgreSQL, with a Python machine 
 picks a category for each new expense. When the model isn't confident, the app flags the expense for
 review and asks you to confirm instead of guessing silently.
 
+
+https://github.com/user-attachments/assets/64cab3c0-88bf-41f0-96d0-846ba05d408c
+
+
 ## Tech stack
 
 - **Java 21 + Spring Boot**: REST API for creating, reading, updating, and deleting expenses
